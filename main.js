@@ -52,5 +52,24 @@ ipcMain.on('show-menu', () => {
     Menu.buildFromTemplate([{ label: 'Quit', click: () => app.quit() }]).popup({ window: win});
 });
 
+let notesWin = null;
+
+function openNotes() {
+    // Only one notes window at a time
+    if (notesWin) {
+        notesWin.focus();
+        return;
+    }
+
+    notesWin = new BrowserWindow({ width: 360, height: 360, title: 'Notes' });
+    notesWin.removeMenu();
+    notesWin.loadFile('notes.html');
+    notesWin.on('closed', () => {
+        notesWin = null;
+    });
+}
+
+ipcMain.on('open-notes', openNotes);
+
 app.whenReady().then(createWindow);
 app.on('window-all-closed', () => app.quit());

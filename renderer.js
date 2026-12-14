@@ -24,3 +24,5 @@ window.addEventListener('contextmenu', (event) => {
     event.preventDefault();
     window.pet.showMenu();
 })
+
+petElement.addEventListener('dblclick', () => window.pet.openNotes());

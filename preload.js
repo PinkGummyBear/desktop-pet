@@ -5,4 +5,5 @@ contextBridge.exposeInMainWorld('pet', {
     dragMove: () => ipcRenderer.send('drag-move'),
     dragEnd: () => ipcRenderer.send('drag-end'),
     showMenu: () => ipcRenderer.send('show-menu'),
+    openNotes: () => ipcRenderer.send('open-notes'),
 });
