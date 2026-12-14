@@ -1,0 +1,30 @@
+html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    user-select: none;
+}
+
+body {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+#pet { cursor: grab; }
+#pet:active { cursor: grabbing; }
+
+.body {
+    transform-origin: 50% 92%;
+    animation: breathe 2.5s ease-in-out infinite;
+}
+
+.eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 4s infinite;
+}
+
+@keyframes breathe { 50% { transform: scale(1.03, 0.97); }}
+@keyframes blink { 0%, 95%, 100% {transform: scaleY(1); } 97% { transform: scaleY(0.1); }}
