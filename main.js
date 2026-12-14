@@ -1,5 +1,6 @@
 const { app, BrowserWindow, ipcMain, Menu, screen} = require('electron');
 const path = require('path');
+const fs = require('fs');
 
 const SIZE = 160;
 let win;
@@ -61,7 +62,12 @@ function openNotes() {
         return;
     }
 
-    notesWin = new BrowserWindow({ width: 360, height: 360, title: 'Notes' });
+    notesWin = new BrowserWindow({ 
+        width: 360, 
+        height: 360, 
+        title: 'Notes',
+        webPreferences: {preload: path.join(__dirname, 'preload.js')},
+     });
     notesWin.removeMenu();
     notesWin.loadFile('notes.html');
     notesWin.on('closed', () => {
@@ -70,6 +76,16 @@ function openNotes() {
 }
 
 ipcMain.on('open-notes', openNotes);
+const notesFile = path.join(app.getPath('userData'), 'notes.txt');
+
+ipcMain.handle('load-notes', () => {
+    if (!fs.existsSync(notesFile)) return '';
+    return fs.readFileSync(notesFile, 'utf8');
+});
+
+ipcMain.on('save-notes', (event, text) => {
+    fs.writeFileSync(notesFile, text, 'utf8');
+});
 
 app.whenReady().then(createWindow);
 app.on('window-all-closed', () => app.quit());
