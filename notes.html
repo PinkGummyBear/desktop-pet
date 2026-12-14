@@ -2,12 +2,20 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Notes</title>
+    <link rel="stylesheet" href="notes.css">
 </head>
 <body>
-    <h1>Notes</h1>
-    <textarea id="note" rows="12" cols="35" placeholder="Write something..."></textarea>
+    <aside>
+        <button id="add">+ New note</button>
+        <ul id="list"></ul>
+    </aside>
+    <main>
+    <textarea id="note" placeholder="Write something..."></textarea>
+    <button id="delete">Delete</button>
+    </main>
     <script src="notes.js"></script>
 </body>
 </html>

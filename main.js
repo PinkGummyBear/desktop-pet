@@ -76,15 +76,22 @@ function openNotes() {
 }
 
 ipcMain.on('open-notes', openNotes);
-const notesFile = path.join(app.getPath('userData'), 'notes.txt');
+const notesFile = path.join(app.getPath('userData'), 'notes.json');
+const oldNotesFile = path.join(app.getPath('userData'), 'notes.txt');
 
 ipcMain.handle('load-notes', () => {
-    if (!fs.existsSync(notesFile)) return '';
-    return fs.readFileSync(notesFile, 'utf8');
+    if (fs.existsSync(notesFile)) {
+        return JSON.parse(fs.readFileSync(notesFile, 'utf8'));
+    }
+    // Keep the note saved by the previous version
+    if (fs.existsSync(oldNotesFile)){
+        return [{ id: Date.now(), text: fs.readFileSync(oldNotesFile, 'utf8' )}];
+    }
+    return [];
 });
 
-ipcMain.on('save-notes', (event, text) => {
-    fs.writeFileSync(notesFile, text, 'utf8');
+ipcMain.on('save-notes', (event, notes) => {
+    fs.writeFileSync(notesFile, JSON.stringify(notes, null, 2), 'utf8');
 });
 
 app.whenReady().then(createWindow);
