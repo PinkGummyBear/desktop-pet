@@ -1,6 +1,7 @@
 const { app, BrowserWindow, ipcMain, Menu, screen} = require('electron');
 const path = require('path');
 const fs = require('fs');
+const tracker = require('./tracker')
 
 const SIZE = 160;
 let win;
@@ -94,5 +95,8 @@ ipcMain.on('save-notes', (event, notes) => {
     fs.writeFileSync(notesFile, JSON.stringify(notes, null, 2), 'utf8');
 });
 
-app.whenReady().then(createWindow);
+app.whenReady().then(() => {
+    createWindow();
+    tracker.start();
+});
 app.on('window-all-closed', () => app.quit());
