@@ -8,4 +8,5 @@ contextBridge.exposeInMainWorld('pet', {
     openNotes: () => ipcRenderer.send('open-notes'),
     loadNotes: () => ipcRenderer.invoke('load-notes'),
     saveNotes: (text) => ipcRenderer.send('save-notes', text),
+    getUsage: () => ipcRenderer.invoke('get-usage'),
 });

@@ -5,6 +5,7 @@ const activeWin = require('active-win');
 
 const INTERVAL_MS = 5000; // how often we check
 const IDLE_LIMIT_S = 60; // no input for this long = not counting
+const IGNORED_APPS = ['Electron']; // the pet itself
 
 const usageFile = path.join(app.getPath('userData'), 'usage.json');
 
@@ -40,6 +41,7 @@ async function tick() {
         if (!info) return;
 
         const name = info.owner.name;
+        if (IGNORED_APPS.includes(name)) return;
         const day = today();
         usage[day] = usage[day] || {};
         usage[day][name] = (usage[day][name] || 0) + INTERVAL_MS / 1000;
@@ -55,7 +57,11 @@ function start() {
 }
 
 function getToday() {
-    return usage[today()] || {};
+    const all = usage[today()] || {};
+    // Hide ignored apps, including ones counted before the filter existed
+    return Object.fromEntries(
+        Object.entries(all).filter(([name]) => !IGNORED_APPS.includes(name))
+    );
 }
 
 module.exports = { start, getToday };

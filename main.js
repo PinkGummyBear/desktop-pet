@@ -51,7 +51,12 @@ ipcMain.on('drag-end', () => {
 })
 
 ipcMain.on('show-menu', () => {
-    Menu.buildFromTemplate([{ label: 'Quit', click: () => app.quit() }]).popup({ window: win});
+    Menu.buildFromTemplate([
+       { label: 'Notes', click: openNotes},
+       {label: "Today's usage", click: openStats},
+       { type: 'separator' },
+       { label: 'Quit', click: () => app.quit() },
+    ]).popup({ window: win });
 });
 
 let notesWin = null;
@@ -77,6 +82,28 @@ function openNotes() {
 }
 
 ipcMain.on('open-notes', openNotes);
+let statsWin = null;
+
+function openStats()  {
+    if (statsWin) {
+        statsWin.focus();
+        return;
+    }
+
+    statsWin = new BrowserWindow({
+        width: 320,
+        height: 400,
+        title: 'Usage today',
+        webPreferences: { preload: path.join(__dirname, 'preload.js') },
+    });
+    statsWin.removeMenu();
+    statsWin.loadFile('stats.html');
+    statsWin.on('closed', () => {
+        statsWin = null;
+    });
+}
+ipcMain.handle('get-usage', () => tracker.getToday());
+
 const notesFile = path.join(app.getPath('userData'), 'notes.json');
 const oldNotesFile = path.join(app.getPath('userData'), 'notes.txt');
 
