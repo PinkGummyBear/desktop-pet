@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, Menu, screen} = require('electron');
+const { app, BrowserWindow, ipcMain, Menu, screen, powerMonitor} = require('electron');
 const path = require('path');
 const fs = require('fs');
 const tracker = require('./tracker')
@@ -122,8 +122,19 @@ ipcMain.on('save-notes', (event, notes) => {
     fs.writeFileSync(notesFile, JSON.stringify(notes, null, 2), 'utf8');
 });
 
+const SLEEP_AFTER_S = 120;
+let sleeping = false;
+
+function checkSleep() {
+    const shouldSleep = powerMonitor.getSystemIdleTime() >= SLEEP_AFTER_S;
+    if (shouldSleep === sleeping) return; // nothing changed
+    sleeping = shouldSleep;
+    win.webContents.send('pet-state', sleeping ? 'sleeping' : 'awake');
+}
+
 app.whenReady().then(() => {
     createWindow();
     tracker.start();
+    setInterval(checkSleep, 1000);
 });
 app.on('window-all-closed', () => app.quit());

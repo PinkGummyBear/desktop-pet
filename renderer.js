@@ -26,3 +26,7 @@ window.addEventListener('contextmenu', (event) => {
 })
 
 petElement.addEventListener('dblclick', () => window.pet.openNotes());
+
+window.pet.onState((state) =>{
+    document.body.classList.toggle('sleeping', state === 'sleeping');
+});
