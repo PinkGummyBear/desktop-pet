@@ -9,6 +9,7 @@ contextBridge.exposeInMainWorld('pet', {
     loadNotes: () => ipcRenderer.invoke('load-notes'),
     saveNotes: (text) => ipcRenderer.send('save-notes', text),
     getUsage: () => ipcRenderer.invoke('get-usage'),
+    setClickable: (clickable) => ipcRenderer.send('set-clickable', clickable),
     getSettings: () => ipcRenderer.invoke('get-settings'),
     saveSettings: (settings) => ipcRenderer.invoke('save-settings', settings),
     onState: (callback) => ipcRenderer.on('pet-state', (event, state) => callback(state)),

@@ -63,6 +63,8 @@ function createWindow() {
     });
 
     win.loadFile('index.html')
+    // Click-through by default: the renderer switches it off over the character
+    win.setIgnoreMouseEvents(true, { forward: true });
 }
 
 ipcMain.on('drag-start', () => {
@@ -86,6 +88,14 @@ ipcMain.on('drag-move', () => {
 ipcMain.on('drag-end', () => {
     dragOffset = null;
 })
+
+ipcMain.on('set-clickable', (event, clickable) => {
+    if (clickable) {
+        win.setIgnoreMouseEvents(false);
+    } else {
+        win.setIgnoreMouseEvents(true, { forward: true});
+    }
+});
 
 ipcMain.on('show-menu', () => {
     Menu.buildFromTemplate([

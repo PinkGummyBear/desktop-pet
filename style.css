@@ -12,8 +12,10 @@ body {
   justify-content: center;
 }
 
-#pet { cursor: grab; }
-#pet:active { cursor: grabbing; }
+/* Only the drawn character reacts to the mouse; the rest of the window is click-through */
+#pet { pointer-events: none; }
+.body { pointer-events: auto; cursor: grab; }
+.body:active { cursor: grabbing; }
 
 /* ---------- Animations (awake) ---------- */
 .body { transform-origin: 50% 92%; animation: breathe 2.5s ease-in-out infinite; }
