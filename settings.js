@@ -1,0 +1,34 @@
+const sleepInput = document.getElementById('sleep');
+const breakInput = document.getElementById('break');
+const remindersInput = document.getElementById('reminders');
+const saveButton = document.getElementById('save');
+const message = document.getElementById('message');
+
+function fill(settings) {
+    sleepInput.value = settings.sleepAfterMinutes;
+    breakInput.value = settings.breakAfterMinutes;
+    remindersInput.checked = settings.breakReminders;
+    updateBreakField();
+}
+
+// the break time only matters when reminders are on
+function updateBreakField() {
+    breakInput.disabled = !remindersInput.checked;
+}
+
+remindersInput.addEventListener('change', updateBreakField);
+
+saveButton.addEventListener('click', () => {
+    window.pet.saveSettings({
+        sleepAfterMinutes: Number(sleepInput.value),
+        breakAfterMinutes: Number(breakInput.value),
+        breakReminders: remindersInput.checked,
+    }).then((saved) => {
+        // Show what was really saved (out-of-range values get corrected)
+        fill(saved);
+        message.textContent = 'Saved.';
+        setTimeout(() => {message.textContent = '';}, 2000);
+    });
+});
+
+window.pet.getSettings().then(fill)

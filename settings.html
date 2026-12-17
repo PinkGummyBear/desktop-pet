@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>Settings</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <h1>Settings</h1>
+
+    <label>
+        Fall asleep after (minutes withouth input)
+        <input type="number" id="sleep" min="1" max="120">
+    </label>
+
+    <label class="check">
+        <input type="checkbox" id="reminders">
+        Remind me to take breaks
+    </label>
+
+    <label>
+        Break reminder after (minutes of continuous use)
+        <input type="number" id="break" min="5" max="480">
+    </label>
+
+    <button id="save">Save</button>
+    <p id="message"></p>
+    
+    <script src="settings.js"></script>
+</body>
+</html>

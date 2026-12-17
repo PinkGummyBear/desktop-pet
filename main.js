@@ -5,6 +5,42 @@ const tracker = require('./tracker')
 
 const WIDTH = 160;
 const HEIGHT = 220; // extra room above the pet for the speech bubble
+// ---------- Settings ----------
+const settingsFile = path.join(app.getPath('userData'), 'settings.json');
+const defaultSettings = { sleepAfterMinutes: 2, breakAfterMinutes: 60, breakReminders: true};
+let settings = { ...defaultSettings };
+
+function toNumber(value, min, max, fallback) {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return fallback;
+    return Math.min(max, Math.max(min, Math.round(n)));
+}
+
+// Never trust the values blindly: keep them in a sane range
+function sanitize(input) {
+    return {
+        sleepAfterMinutes: toNumber(input.sleepAfterMinutes, 1, 120, defaultSettings.sleepAfterMinutes),
+        breakAfterMinutes: toNumber(input.breakAfterMinutes, 5, 480, defaultSettings.breakAfterMinutes),
+        breakReminders: Boolean(input.breakReminders ?? defaultSettings.breakReminders),
+    };
+}
+
+function loadSettings() {
+    try {
+        settings = sanitize(JSON.parse(fs.readFileSync(settingsFile, 'utf8')));
+    } catch {
+        settings = { ...defaultSettings }; // missing or broken file
+    }
+}
+
+ipcMain.handle('get-settings', () => settings);
+
+ipcMain.handle('save-settings', (event, input) => {
+    settings = sanitize(input);
+    fs.writeFileSync(settingsFile, JSON.stringify(settings, null, 2), 'utf8');
+    return settings;
+})
+
 let win;
 let dragOffset = null;
 
@@ -55,6 +91,7 @@ ipcMain.on('show-menu', () => {
     Menu.buildFromTemplate([
         { label: 'Notes', click: openNotes },
         { label: "Today's usage", click: openStats },
+        { label: 'Settings', click: openSettings },
         { type: 'separator' },
         {
             label: 'Start with Windows',
@@ -110,6 +147,28 @@ function openStats()  {
         statsWin = null;
     });
 }
+let settingsWin = null;
+
+function openSettings() {
+    if (settingsWin) {
+        settingsWin.focus();
+        return;
+    }
+
+    settingsWin = new BrowserWindow({
+        width: 320,
+        height: 340,
+        title: 'Settings',
+        resizable: false,
+        webPreferences: { preload: path.join(__dirname, 'preload.js')},
+    });
+    settingsWin.removeMenu();
+    settingsWin.loadFile('settings.html');
+    settingsWin.on('closed', () => {
+        settingsWin = null;
+    });
+}
+
 ipcMain.handle('get-usage', () => tracker.getToday());
 
 const notesFile = path.join(app.getPath('userData'), 'notes.json');
@@ -134,30 +193,30 @@ const SLEEP_AFTER_S = 120;
 let sleeping = false;
 
 function checkSleep() {
-    const shouldSleep = powerMonitor.getSystemIdleTime() >= SLEEP_AFTER_S;
+    const shouldSleep = powerMonitor.getSystemIdleTime() >= settings.sleepAfterMinutes * 60;
     if (shouldSleep === sleeping) return; // nothing changed
     sleeping = shouldSleep;
     win.webContents.send('pet-state', sleeping ? 'sleeping' : 'awake');
 }
 
-const BREAK_AFTER_s = 60 * 60; // remind after 1 hours of continuous use
 const BREAK_RESET_IDLE_S = 5 * 60; // a 5 minute pause counts as a break
 let activeSeconds = 0;
 
 function checkBreak() {
-    if (powerMonitor.getSystemIdleTime() >= BREAK_RESET_IDLE_S) {
-        activeSeconds = 0; // had a real break
+    if (!settings.breakReminders || powerMonitor.getSystemIdleTime() >= BREAK_RESET_IDLE_S) {
+        activeSeconds = 0; // had a real break (or reminders are off)
         return;
     }
     activeSeconds += 1;
-    if (activeSeconds >= BREAK_AFTER_s && !sleeping) {
-        win.webContents.send('pet-say', "You've been at it for a while. time for a short break?");
+    if (activeSeconds >= settings.breakAfterMinutes * 60 && !sleeping) {
+        win.webContents.send('pet-say', "You've been at it for a while. Time for a short break?");
         activeSeconds = 0;
     }
 }
 
 if (app.requestSingleInstanceLock()) {
     app.whenReady().then(() => {
+        loadSettings();
         createWindow();
         tracker.start();
         setInterval(checkSleep, 1000);

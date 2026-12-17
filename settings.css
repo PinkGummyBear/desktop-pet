@@ -1,0 +1,39 @@
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 16px;
+    background: #1b2129;
+    color: #d6dde5;
+}
+
+h1 { margin: 0 0 16px; font-size: 20px; }
+
+label { display: block; margin-bottom: 14px; font-size: 14px; }
+label.check { display: flex; align-items: center; gap: 8px; }
+
+input[type="number"] {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 6px;
+    padding: 6px 8px;
+    background: #232b34;
+    color: #d6dde5;
+    border: 1px solid #3d4753;
+    border-radius: 6px;
+    font: 14px sans-serif;
+}
+input[type="number"]:focus { outline: none; border-color: #ff9d4d; }
+input:disabled { opacity: 0.4; }
+
+button {
+    background: #2b333c;
+    color: #d6dde5;
+    border: 1px solid #3d4753;
+    border-radius: 6px;
+    padding: 6px 16px;
+    cursor: pointer;
+}
+button:hover { border-color: #ff9d4d; }
+
+#message { color: #ffb35c; font-size: 13px; min-height: 18px; }
