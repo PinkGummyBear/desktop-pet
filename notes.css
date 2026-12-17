@@ -1,43 +1,40 @@
 body {
-    display: flex;
-    gap: 8px;
-    height: 100vh;
-    margin: 0;
-    padding: 8px;
-    box-sizing: border-box;
-    font-family: sans-serif;
+  display: flex;
+  gap: 8px;
+  height: 100vh;
+  margin: 0;
+  padding: 8px;
+  box-sizing: border-box;
+  font-family: sans-serif;
+  background: #1b2129;
+  color: #d6dde5;
 }
-
-aside {
-    width: 110px;
-    overflow-y: auto;
-}
-
-main {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
+aside { width: 110px; overflow-y: auto; }
+main { flex: 1; display: flex; flex-direction: column; gap: 8px; }
 
 textarea {
-    flex: 1;
-    resize: none;
+  flex: 1;
+  resize: none;
+  background: #232b34;
+  color: #d6dde5;
+  border: 1px solid #3d4753;
+  border-radius: 6px;
+  padding: 8px;
+  font: 14px sans-serif;
 }
+textarea:focus { outline: none; border-color: #ff9d4d; }
 
-ul {
-    list-style: none;
-    padding: 0;
-}
+ul { list-style: none; padding: 0; margin: 8px 0 0; }
+li { margin-bottom: 4px; }
 
-li button, #add {
-    width: 100%;
-    text-align: left;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+button {
+  background: #2b333c;
+  color: #d6dde5;
+  border: 1px solid #3d4753;
+  border-radius: 6px;
+  padding: 6px 8px;
+  cursor: pointer;
 }
-
-li button.actice {
-    background: #f5a9c4;
-}
+button:hover { border-color: #ff9d4d; }
+li button, #add { width: 100%; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+li button.active { background: #3a2a22; border-color: #ff9d4d; }
