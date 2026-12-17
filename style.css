@@ -48,3 +48,24 @@ animation-duration: 5s;
 }
 
 @keyframes float { 50% { transform: translateY(-4px); } }
+
+#bubble {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    padding: 8px 10px;
+    background: #fff7fa;
+    border: 2px solid #6b2d45;
+    border-radius: 12px;
+    color: #3a1826;
+    font: 12px sans-serif;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none; /* clicks pass through to the pet */
+}
+
+#bubble.visible {
+    opacity: 1;
+}

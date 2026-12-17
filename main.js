@@ -3,7 +3,8 @@ const path = require('path');
 const fs = require('fs');
 const tracker = require('./tracker')
 
-const SIZE = 160;
+const WIDTH = 160;
+const HEIGHT = 220; // extra room above the pet for the speech bubble
 let win;
 let dragOffset = null;
 
@@ -11,11 +12,11 @@ function createWindow() {
     const { workArea } = screen.getPrimaryDisplay();
 
     win = new BrowserWindow({
-        width: SIZE,
-        height: SIZE,
+        width: WIDTH,
+        height: HEIGHT,
         // Start in the bottom-right corner, above the taskbar
-        x: workArea.x + workArea.width - SIZE - 20,
-        y: workArea.y + workArea.height - SIZE,
+        x: workArea.x + workArea.width - WIDTH - 20,
+        y: workArea.y + workArea.height - HEIGHT,
         transparent: true,
         frame: false,
         resizable: false,
@@ -41,8 +42,8 @@ ipcMain.on('drag-move', () => {
     win.setBounds({
         x: cursor.x - dragOffset.x,
         y: cursor.y - dragOffset.y,
-        width: SIZE,
-        height: SIZE,
+        width: WIDTH,
+        height: HEIGHT,
     });
 });
 
@@ -132,9 +133,26 @@ function checkSleep() {
     win.webContents.send('pet-state', sleeping ? 'sleeping' : 'awake');
 }
 
+const BREAK_AFTER_s = 60 * 60; // remind after 1 hours of continuous use
+const BREAK_RESET_IDLE_S = 5 * 60; // a 5 minute pause counts as a break
+let activeSeconds = 0;
+
+function checkBreak() {
+    if (powerMonitor.getSystemIdleTime() >= BREAK_RESET_IDLE_S) {
+        activeSeconds = 0; // had a real break
+        return;
+    }
+    activeSeconds += 1;
+    if (activeSeconds >= BREAK_AFTER_s && !sleeping) {
+        win.webContents.send('pet-say', "You've been at it for a while. time for a short break?");
+        activeSeconds = 0;
+    }
+}
+
 app.whenReady().then(() => {
     createWindow();
     tracker.start();
     setInterval(checkSleep, 1000);
+    setInterval(checkBreak, 1000);
 });
 app.on('window-all-closed', () => app.quit());
