@@ -53,10 +53,17 @@ ipcMain.on('drag-end', () => {
 
 ipcMain.on('show-menu', () => {
     Menu.buildFromTemplate([
-       { label: 'Notes', click: openNotes},
-       {label: "Today's usage", click: openStats},
-       { type: 'separator' },
-       { label: 'Quit', click: () => app.quit() },
+        { label: 'Notes', click: openNotes },
+        { label: "Today's usage", click: openStats },
+        { type: 'separator' },
+        {
+            label: 'Start with Windows',
+            type: 'checkbox',
+            checked: app.getLoginItemSettings().openAtLogin,
+            enabled: app.isPackaged, // only works in the packaged app
+            click: (item) => app.setLoginItemSettings({ openAtLogin: item.checked }),
+        },
+        { label: 'Quit', click: () => app.quit() },
     ]).popup({ window: win });
 });
 
@@ -149,10 +156,15 @@ function checkBreak() {
     }
 }
 
-app.whenReady().then(() => {
-    createWindow();
-    tracker.start();
-    setInterval(checkSleep, 1000);
-    setInterval(checkBreak, 1000);
-});
+if (app.requestSingleInstanceLock()) {
+    app.whenReady().then(() => {
+        createWindow();
+        tracker.start();
+        setInterval(checkSleep, 1000);
+        setInterval(checkBreak, 1000);
+    });
+} else {
+    app.quit(); // another copy is already running
+}
+
 app.on('window-all-closed', () => app.quit());
