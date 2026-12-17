@@ -8,15 +8,99 @@
 </head>
 <body>
   <div id="bubble"></div>
-    <!-- Placeholder character, to be replaced later -->
+  <!-- Ember spirit: a living piece of burning charcoal -->
   <svg id="pet" viewBox="0 0 100 100" width="140" height="140">
+    <defs>
+      <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4a5562"/>
+        <stop offset="1" stop-color="#262d35"/>
+      </linearGradient>
+      <linearGradient id="flameGrad" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#ffb35c"/>
+        <stop offset="1" stop-color="#e5532b"/>
+      </linearGradient>
+      <radialGradient id="belly" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#ff9d4d" stop-opacity="0.45"/>
+        <stop offset="1" stop-color="#ff9d4d" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="soft" filterUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120">
+        <feGaussianBlur stdDeviation="1.5"/>
+      </filter>
+      <clipPath id="lid"><rect x="30" y="43.6" width="40" height="12"/></clipPath>
+    </defs>
+
+    <ellipse cx="50" cy="94" rx="27" ry="3" fill="#000" opacity="0.2"/>
+
     <g class="body">
-      <path d="M15 92 C10 45 28 20 50 20 S90 45 85 92 Z" fill="#f5a9c4" stroke="#6b2d45" stroke-width="3"/>
-      <ellipse class="eye" cx="38" cy="52" rx="4" ry="6" fill="#3a1826"/>
-      <ellipse class="eye" cx="62" cy="52" rx="4" ry="6" fill="#3a1826"/>
-      <path d="M43 66 Q50 72 57 66" fill="none" stroke="#3a1826" stroke-width="3" stroke-linecap="round"/>
+      <!-- feet -->
+      <ellipse cx="41" cy="91" rx="8" ry="3.6" fill="#1b2128"/>
+      <ellipse cx="60" cy="91" rx="8" ry="3.6" fill="#1b2128"/>
+
+      <!-- small arms close to the body -->
+      <path d="M27 62 Q22.5 64 22.5 70" fill="none" stroke="#1b2128" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M73 62 Q77.5 64 77.5 70" fill="none" stroke="#1b2128" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M27 62 Q22.5 64 22.5 70" fill="none" stroke="#3d4753" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M73 62 Q77.5 64 77.5 70" fill="none" stroke="#3d4753" stroke-width="4.6" stroke-linecap="round"/>
+
+      <!-- charcoal body: angular chunk -->
+      <polygon points="30,40 42,33 60,35 72,44 76,62 72,82 60,90 40,90 27,82 24,60"
+               fill="url(#bodyGrad)" stroke="#1b2128" stroke-width="3" stroke-linejoin="round"/>
+      <!-- facets -->
+      <polygon points="30,40 42,33 56,36 47,50 33,55" fill="#9fb0c2" opacity="0.2"/>
+      <polygon points="56,36 60,35 72,44 71,54 60,50" fill="#9fb0c2" opacity="0.1"/>
+      <polygon points="60,50 71,54 76,62 72,82 60,90 56,72" fill="#000" opacity="0.22"/>
+      <polygon points="24,60 33,55 38,70 27,82" fill="#000" opacity="0.16"/>
+      <polygon points="40,90 38,70 56,72 60,90" fill="#000" opacity="0.1"/>
+      <!-- rim light so it reads on dark desktops -->
+      <path d="M26 58 L30 40 L42 33 L60 35" fill="none" stroke="#9fb0c2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+
+      <!-- glowing cracks -->
+      <ellipse class="belly" cx="50" cy="72" rx="20" ry="16" fill="url(#belly)"/>
+      <g class="crack-glow" fill="none" stroke="#ff8a3d" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft)">
+        <path d="M55 60 L49 67 L53 72 L46 78 L49 86"/>
+        <path d="M53 72 L60 74 L63 82"/>
+        <path d="M49 67 L41 68 L37 75"/>
+        <path d="M68 59 L71 66"/>
+        <path d="M31 66 L33 73"/>
+      </g>
+      <g class="crack" fill="none" stroke="#ffc27a" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M55 60 L49 67 L53 72 L46 78 L49 86" stroke-width="1.7"/>
+        <path d="M53 72 L60 74 L63 82" stroke-width="1.3"/>
+        <path d="M49 67 L41 68 L37 75" stroke-width="1.3"/>
+        <path d="M68 59 L71 66" stroke-width="1"/>
+        <path d="M31 66 L33 73" stroke-width="1"/>
+      </g>
+
+      <!-- face: half-lidded, calm -->
+      <g class="eye-open" clip-path="url(#lid)">
+        <ellipse cx="41" cy="46.5" rx="4" ry="4.8" fill="#ffd9a0"/>
+        <ellipse cx="59" cy="46.5" rx="4" ry="4.8" fill="#ffd9a0"/>
+        <circle cx="41.9" cy="47.4" r="2" fill="#2a1a10"/>
+        <circle cx="59.9" cy="47.4" r="2" fill="#2a1a10"/>
+        <circle cx="42.6" cy="46.5" r="0.7" fill="#fff4dc"/>
+        <circle cx="60.6" cy="46.5" r="0.7" fill="#fff4dc"/>
+      </g>
+      <g class="eye-closed" fill="none" stroke="#ffb86b" stroke-width="1.7" stroke-linecap="round">
+        <path d="M36.5 47 Q41 50.5 45.5 47"/>
+        <path d="M54.5 47 Q59 50.5 63.5 47"/>
+      </g>
+      <path class="smile" d="M46.5 54 Q50 56.6 53.5 54" fill="none" stroke="#ffb86b" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
+
+      <!-- flame -->
+      <g class="flame">
+        <ellipse cx="50" cy="37" rx="10" ry="3.2" fill="#ff9d4d" opacity="0.8" filter="url(#soft)"/>
+        <path d="M43 38 C40 29 46 25 49 13 C51 20 59 24 58 32 C58 35 57 37 56 38 Z" fill="url(#flameGrad)"/>
+        <path d="M46 38 C44 31.5 48 28 50 20 C52 25.5 56 29 55 33 C55 35 54 37 53 38 Z" fill="#ffa24d"/>
+        <path d="M48.5 38 C47.5 33.5 50 31.5 50.5 26.5 C52 30 53 33.5 52 38 Z" fill="#ffe3b0"/>
+      </g>
     </g>
-    <text class="zzz" x="66" y="24" font-size="14" fill="#6b2d45">z z</text>
+
+    <!-- smoke and sparks -->
+    <path class="smoke" d="M37 24 C31 19 41 14 34 6" fill="none" stroke="#b4c0cc" stroke-width="3.4" stroke-linecap="round" opacity="0.25" filter="url(#soft)"/>
+    <circle class="spark" cx="64" cy="22" r="1.1" fill="#ffcf8a"/>
+    <circle class="spark s2" cx="70" cy="34" r="0.9" fill="#ffcf8a"/>
+    <circle class="spark s3" cx="31" cy="30" r="0.9" fill="#ffcf8a"/>
+    <text class="zzz" x="66" y="30" font-size="9" fill="#8fa0b3" font-family="sans-serif">z z</text>
   </svg>
   <script src="renderer.js"></script>
 </body>

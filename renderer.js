@@ -37,7 +37,11 @@ let bubbleTimer = null;
 window.pet.onSay((text) => {
     bubble.textContent = text;
     bubble.classList.add('visible');
+    document.body.classList.add('talking'); // the ember glows brighter
     // Hide the bubble after 10 seconds
     clearTimeout(bubbleTimer);
-    bubbleTimer = setTimeout(() => bubble.classList.remove('visible'), 10000);
+    bubbleTimer = setTimeout(() => {
+        bubble.classList.remove('visible');
+        document.body.classList.remove('talking');
+    }, 10000);
 });
