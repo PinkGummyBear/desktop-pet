@@ -146,7 +146,7 @@ function openStats()  {
     }
 
     statsWin = new BrowserWindow({
-        width: 360,
+        width: 420,
         height: 480,
         title: 'Usage',
         webPreferences: { preload: path.join(__dirname, 'preload.js') },

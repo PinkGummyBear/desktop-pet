@@ -9,7 +9,7 @@ body {
   background: #1b2129;
   color: #d6dde5;
 }
-aside { width: 110px; overflow-y: auto; }
+aside { width: 140px; overflow-y: auto; }
 main { flex: 1; display: flex; flex-direction: column; gap: 8px; }
 
 textarea {
@@ -24,8 +24,22 @@ textarea {
 }
 textarea:focus { outline: none; border-color: #ff9d4d; }
 
+#search {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 6px;
+  padding: 6px 8px;
+  background: #232b34;
+  color: #d6dde5;
+  border: 1px solid #3d4753;
+  border-radius: 6px;
+  font: 13px sans-serif;
+}
+#search:focus { outline: none; border-color: #ff9d4d; }
+
 ul { list-style: none; padding: 0; margin: 8px 0 0; }
 li { margin-bottom: 4px; }
+.no-match { color: #9aa7b5; font-size: 13px; }
 
 button {
   background: #2b333c;
