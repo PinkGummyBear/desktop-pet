@@ -64,4 +64,15 @@ function getToday() {
     );
 }
 
-module.exports = { start, getToday };
+// Every measured day, without the ignored apps: { "2026-12-18": { "Code": 1234 } }
+function getAll() {
+    const result = {};
+    for (const [day, apps] of Object.entries(usage)) {
+        result[day] = Object.fromEntries(
+            Object.entries(apps).filter(([name]) => !IGNORED_APPS.includes(name))
+        );
+    }
+    return result;
+}
+
+module.exports = { start, getToday, getAll };

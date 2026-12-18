@@ -146,9 +146,9 @@ function openStats()  {
     }
 
     statsWin = new BrowserWindow({
-        width: 320,
-        height: 400,
-        title: 'Usage today',
+        width: 360,
+        height: 480,
+        title: 'Usage',
         webPreferences: { preload: path.join(__dirname, 'preload.js') },
     });
     statsWin.removeMenu();
@@ -180,6 +180,7 @@ function openSettings() {
 }
 
 ipcMain.handle('get-usage', () => tracker.getToday());
+ipcMain.handle('get-usage-all', () => tracker.getAll());
 
 const notesFile = path.join(app.getPath('userData'), 'notes.json');
 const oldNotesFile = path.join(app.getPath('userData'), 'notes.txt');

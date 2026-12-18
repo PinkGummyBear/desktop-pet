@@ -3,13 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
-  <title>Usage today</title>
+  <title>Usage</title>
   <link rel="stylesheet" href="stats.css">
 </head>
 <body>
-    <h1>Today</h1>
-    <p id="total"></p>
-    <ul id="list"></ul>
-    <script src="stats.js"></script>
+  <nav>
+    <button id="tab-today" class="tab active">Today</button>
+    <button id="tab-week" class="tab">7 days</button>
+  </nav>
+  <p id="total"></p>
+  <div id="chart"></div>
+  <ul id="list"></ul>
+  <script src="stats.js"></script>
 </body>
 </html>

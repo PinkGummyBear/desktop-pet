@@ -5,10 +5,36 @@ body {
   background: #1b2129;
   color: #d6dde5;
 }
-h1 { margin: 0 0 4px; font-size: 20px; }
-#total { margin: 0 0 14px; color: #ffb35c; }
+
+nav { display: flex; gap: 6px; margin-bottom: 12px; }
+.tab {
+  background: #2b333c;
+  color: #d6dde5;
+  border: 1px solid #3d4753;
+  border-radius: 6px;
+  padding: 5px 14px;
+  cursor: pointer;
+}
+.tab:hover { border-color: #ff9d4d; }
+.tab.active { background: #3a2a22; border-color: #ff9d4d; }
+
+#total { margin: 0 0 14px; color: #ffb35c; font-size: 14px; }
+
+/* 7 day chart */
+#chart { display: flex; gap: 6px; margin-bottom: 18px; }
+#chart:empty { display: none; }
+.col { flex: 1; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.col-value { font-size: 11px; color: #9aa7b5; height: 16px; }
+.col-track { width: 100%; height: 100px; display: flex; align-items: flex-end; }
+.col-bar { width: 100%; background: linear-gradient(0deg, #e5532b, #ffb35c); border-radius: 4px 4px 0 0; min-height: 2px; }
+.col-bar.empty { background: #2b333c; }
+.col-day { font-size: 12px; margin-top: 4px; color: #9aa7b5; }
+.col.today .col-day { color: #ffb35c; font-weight: bold; }
+
+/* app list */
 ul { list-style: none; padding: 0; margin: 0; }
 li { margin-bottom: 12px; }
 .label { display: flex; justify-content: space-between; font-size: 14px; }
 .bar { height: 8px; background: #2b333c; border-radius: 4px; margin-top: 4px; }
 .fill { height: 100%; background: linear-gradient(90deg, #e5532b, #ffb35c); border-radius: 4px; }
+.empty-note { color: #9aa7b5; font-size: 14px; }
