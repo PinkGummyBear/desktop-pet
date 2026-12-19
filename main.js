@@ -1,13 +1,13 @@
 const { app, BrowserWindow, ipcMain, Menu, screen, powerMonitor} = require('electron');
 const path = require('path');
 const fs = require('fs');
-const tracker = require('./tracker')
+const tracker = require('./tracker');;
 
 const WIDTH = 160;
 const HEIGHT = 220; // extra room above the pet for the speech bubble
 // ---------- Settings ----------
 const settingsFile = path.join(app.getPath('userData'), 'settings.json');
-const defaultSettings = { sleepAfterMinutes: 2, breakAfterMinutes: 60, breakReminders: true, skin: 'spirit'};
+const defaultSettings = { sleepAfterMinutes: 2, breakAfterMinutes: 60, breakReminders: true, skin: 'spirit', chatter: true};
 let settings = { ...defaultSettings };
 
 function toNumber(value, min, max, fallback) {
@@ -23,6 +23,7 @@ function sanitize(input) {
         breakAfterMinutes: toNumber(input.breakAfterMinutes, 5, 480, defaultSettings.breakAfterMinutes),
         breakReminders: Boolean(input.breakReminders ?? defaultSettings.breakReminders),
         skin: ['ember', 'spirit'].includes(input.skin) ? input.skin : defaultSettings.skin,
+        chatter: Boolean(input.chatter ?? defaultSettings.chatter),
     };
 }
 
@@ -169,7 +170,7 @@ function openSettings() {
 
     settingsWin = new BrowserWindow({
         width: 320,
-        height: 400,
+        height: 440,
         title: 'Settings',
         resizable: false,
         webPreferences: { preload: path.join(__dirname, 'preload.js')},
@@ -205,10 +206,22 @@ ipcMain.on('save-notes', (event, notes) => {
 const SLEEP_AFTER_S = 120;
 let sleeping = false;
 
+const WELCOME_BACK_AFTER_MS = 10 * 60 * 1000; // only greet after a long absence
+let sleepStartedAt = 0;
+
+function say(text) {
+    if (win) win.webContents.send('pet-say', text);
+}
+
 function checkSleep() {
     const shouldSleep = powerMonitor.getSystemIdleTime() >= settings.sleepAfterMinutes * 60;
     if (shouldSleep === sleeping) return; // nothing changed
     sleeping = shouldSleep;
+    if (sleeping) {
+        sleepStartedAt = Date.now();
+    } else if (settings.chatter && Date.now() - sleepStartedAt > WELCOME_BACK_AFTER_MS) {
+        say('Welcome back.');
+    }
     win.webContents.send('pet-state', sleeping ? 'sleeping' : 'awake');
 }
 
@@ -227,6 +240,33 @@ function checkBreak() {
     }
 }
 
+function greet() {
+    if (!settings.chatter) return;
+    const hour = new Date().getHours();
+    let text = 'Good evening.';
+    if (hour < 5) text = "Still up? I'll keep watch.";
+    else if (hour < 12) text = 'Good morning.';
+    else if (hour < 18) text = 'Good afternoon.';
+    say(text);
+}
+
+// Tell the renderer where the cursor is, so the eyes can follow it.
+// Two numbers from -1 to 1: how far left/right and up/down it is from the pet's head.
+let lastLook = '';
+
+function sendLook() {
+    if (!win) return;
+    const cursor = screen.getCursorScreenPoint();
+    const bounds = win.getBounds();
+    const clamp = (v) => Math.max(-1, Math.min(1, v));
+    const x = clamp((cursor.x - (bounds.x + bounds.width / 2)) / 250);
+    const y = clamp((cursor.y - (bounds.y + bounds.height * 0.55)) / 250);
+    const key = `${x.toFixed(2)}, ${y.toFixed(2)}`;
+    if (key === lastLook) return; // nothing changed
+    lastLook = key;
+    win.webContents.send('look', Number(x.toFixed(2)), Number(y.toFixed(2)));
+}
+
 if (app.requestSingleInstanceLock()) {
     app.whenReady().then(() => {
         loadSettings();
@@ -234,6 +274,8 @@ if (app.requestSingleInstanceLock()) {
         tracker.start();
         setInterval(checkSleep, 1000);
         setInterval(checkBreak, 1000);
+        setInterval(sendLook, 100);
+        setTimeout(greet, 3000);
     });
 } else {
     app.quit(); // another copy is already running

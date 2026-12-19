@@ -27,23 +27,53 @@ function stopDragging(event) {
 
 // Every skin has one ".hit" group: the part of the drawing that reacts to the mouse
 function attachPetEvents(element) {
+    let startX = 0;
+    let startY = 0;
+    let moved = false;
+
     element.addEventListener('pointerdown', (event) => {
         if (event.button !== 0) return;
         dragging = true;
+        moved = false;
+        startX = event.clientX;
+        startY = event.clientY;
         element.setPointerCapture(event.pointerId);
         window.pet.dragStart();
     });
 
-    element.addEventListener('pointermove', () => {
-        if (dragging) window.pet.dragMove();
+    element.addEventListener('pointermove', (event) => {
+        if (!dragging) return;
+        // Small hand shakes still count as a click
+        if (Math.hypot(event.clientX - startX, event.clientY - startY) > 4) moved = true;
+        window.pet.dragMove();
     });
 
-    element.addEventListener('pointerup', stopDragging);
+    element.addEventListener('pointerup', (event) => {
+        if (dragging && !moved) poke();
+        stopDragging(event);
+    });
     element.addEventListener('pointercancel', stopDragging);
     element.addEventListener('dblclick', () => window.pet.openNotes());
 }
 
 document.querySelectorAll('.hit').forEach(attachPetEvents);
+
+// ---------- Being poked ----------
+let pokeTimer = null;
+
+function poke() {
+    if (document.body.classList.contains('sleeping')) return;
+    document.body.classList.add('poked');
+    clearTimeout(pokeTimer);
+    pokeTimer = setTimeout(() => document.body.classList.remove('poked'), 600);
+}
+
+// ---------- Eyes follow the cursor ----------
+// The main process sends the cursor position as two numbers from -1 to 1
+window.pet.onLook((x, y) => {
+    document.body.style.setProperty('--lx', x);
+    document.body.style.setProperty('--ly', y);
+});
 
 window.addEventListener('contextmenu', (event) => {
     event.preventDefault();
