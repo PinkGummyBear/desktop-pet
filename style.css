@@ -13,10 +13,15 @@ body {
 }
 
 /* Only the drawn character reacts to the mouse; the rest of the window is click-through */
-#pet { pointer-events: none; }
-.body { pointer-events: auto; cursor: grab; }
-.body:active { cursor: grabbing; }
+.skin { pointer-events: none; display: none; }
+.hit { pointer-events: auto; cursor: grab; }
+.hit:active { cursor: grabbing; }
 
+/* Skins: the body class decides which character is shown */
+body.skin-ember #pet-ember { display: block; }
+body.skin-spirit #pet-spirit { display: block; }
+
+/* ================= Skin: ember golem ================= */
 /* ---------- Animations (awake) ---------- */
 .body { transform-origin: 50% 92%; animation: breathe 2.5s ease-in-out infinite; }
 .eye-closed { opacity: 0; }
@@ -54,6 +59,69 @@ body.talking .crack, body.talking .crack-glow, body.talking .belly { animation: 
 @keyframes drift { 0%, 100% { transform: translate(0, 0); opacity: 0.2; } 50% { transform: translate(-2px, -3px); opacity: 0.4; } }
 @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 0.9; } 100% { transform: translateY(-14px); opacity: 0; } }
 @keyframes float { 50% { transform: translateY(-3px); } }
+
+/* ================= Skin: spirit ================= */
+@keyframes spWaveBack {
+  0%   { d: path("M34.9 45 C34.3 56, 41.5 68, 41.2 77 C39.0 84, 45.3 89, 47.2 95 C55.8 89, 66.3 84, 67.3 77 C66.7 68, 68.5 56, 65.1 45 Z"); }
+  33%  { d: path("M34.9 45 C32.5 56, 33.9 68, 30.5 77 C28.2 84, 36.2 89, 42.2 95 C46.7 89, 55.5 84, 56.5 77 C59.1 68, 66.7 56, 65.1 45 Z"); }
+  66%  { d: path("M34.9 45 C31.9 56, 36.8 68, 39.2 77 C41.8 84, 52.7 89, 60.6 95 C63.2 89, 69.1 84, 65.3 77 C62.0 68, 66.1 56, 65.1 45 Z"); }
+  100% { d: path("M34.9 45 C34.3 56, 41.5 68, 41.2 77 C39.0 84, 45.3 89, 47.2 95 C55.8 89, 66.3 84, 67.3 77 C66.7 68, 68.5 56, 65.1 45 Z"); }
+}
+@keyframes spWaveMid {
+  0%   { d: path("M37.8 45 C36.1 56, 42.4 68, 44.2 77 C44.8 84, 51.8 89, 55.4 95 C60.3 89, 66.9 84, 65.3 77 C62.8 68, 64.6 56, 62.2 45 Z"); }
+  33%  { d: path("M37.8 45 C36.5 56, 40.1 68, 37.6 77 C34.8 84, 39.8 89, 42.2 95 C48.3 89, 56.9 84, 58.7 77 C60.5 68, 64.9 56, 62.2 45 Z"); }
+  66%  { d: path("M37.8 45 C34.7 56, 36.9 68, 36.5 77 C37.3 84, 45.7 89, 52.4 95 C54.2 89, 59.4 84, 57.6 77 C57.3 68, 63.2 56, 62.2 45 Z"); }
+  100% { d: path("M37.8 45 C36.1 56, 42.4 68, 44.2 77 C44.8 84, 51.8 89, 55.4 95 C60.3 89, 66.9 84, 65.3 77 C62.8 68, 64.6 56, 62.2 45 Z"); }
+}
+@keyframes spWaveFront {
+  0%   { d: path("M42.1 45 C40.5 56, 43.4 68, 41.5 77 C39.4 84, 42.5 89, 44.0 95 C48.0 89, 53.7 84, 55.1 77 C56.6 68, 60.4 56, 57.9 45 Z"); }
+  33%  { d: path("M42.1 45 C39.3 56, 41.3 68, 41.3 77 C42.1 84, 47.7 89, 52.4 95 C53.2 89, 56.4 84, 54.9 77 C54.5 68, 59.1 56, 57.9 45 Z"); }
+  66%  { d: path("M42.1 45 C40.4 56, 45.5 68, 46.8 77 C47.1 84, 51.5 89, 53.6 95 C57.0 89, 61.4 84, 60.4 77 C58.7 68, 60.3 56, 57.9 45 Z"); }
+  100% { d: path("M42.1 45 C40.5 56, 43.4 68, 41.5 77 C39.4 84, 42.5 89, 44.0 95 C48.0 89, 53.7 84, 55.1 77 C56.6 68, 60.4 56, 57.9 45 Z"); }
+}
+
+.sp-float { animation: spBob 3.4s ease-in-out infinite; }
+.sp-shadow { transform-box: fill-box; transform-origin: center; animation: spShadow 3.4s ease-in-out infinite; }
+.sp-head { transform-origin: 50px 54px; animation: spTilt 5.5s ease-in-out infinite; }
+.sp-tail-back { animation: spWaveBack 5.2s ease-in-out infinite; }
+.sp-tail-mid { animation: spWaveMid 4.4s ease-in-out infinite; }
+.sp-tail-front { animation: spWaveFront 3.6s ease-in-out infinite; }
+.sp-eye { transform-box: fill-box; transform-origin: center; animation: spBlink 5s infinite; }
+.sp-eye-closed { opacity: 0; }
+.sp-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: spSway 2.2s ease-in-out infinite; }
+.sp-flame-glow { animation: spPulse 2.2s ease-in-out infinite; }
+.sp-heart { animation: spPulse 3.2s ease-in-out infinite; }
+.sp-spark { opacity: 0; animation: spRise 3.6s ease-in infinite; }
+.sp-s2 { animation-delay: 0.7s; animation-duration: 4.2s; }
+.sp-s3 { animation-delay: 1.5s; animation-duration: 3.2s; }
+.sp-s4 { animation-delay: 2.1s; animation-duration: 4.6s; }
+.sp-s5 { animation-delay: 2.8s; animation-duration: 3.9s; }
+.sp-zzz { opacity: 0; }
+
+body.sleeping .sp-float { animation-duration: 6s; }
+body.sleeping .sp-head { animation: none; transform: rotate(7deg) translateY(3px); }
+body.sleeping .sp-tail-back { animation-duration: 10s; }
+body.sleeping .sp-tail-mid { animation-duration: 8.5s; }
+body.sleeping .sp-tail-front { animation-duration: 7s; }
+body.sleeping .sp-eye { opacity: 0; animation: none; }
+body.sleeping .sp-eye-closed { opacity: 1; }
+body.sleeping .sp-flame { animation: none; transform: scale(0.4); opacity: 0.75; }
+body.sleeping .sp-flame-glow, body.sleeping .sp-heart { animation: none; opacity: 0.35; }
+body.sleeping .sp-spark { animation: none; opacity: 0; }
+body.sleeping .sp-zzz { opacity: 1; animation: spFloatZ 2.4s ease-in-out infinite; }
+
+body.talking .sp-flame { animation: none; transform: scale(1.35); }
+body.talking .sp-flame-glow, body.talking .sp-heart { animation: none; opacity: 1; }
+body.talking .sp-spark { animation-duration: 1.8s; }
+
+@keyframes spBob { 50% { transform: translateY(-3px); } }
+@keyframes spShadow { 50% { transform: scale(0.85); opacity: 0.12; } }
+@keyframes spTilt { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes spBlink { 0%, 94%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(0.1); } }
+@keyframes spSway { 0%, 100% { transform: skewX(0deg) scale(1, 1); } 30% { transform: skewX(5deg) scale(0.95, 1.08); } 65% { transform: skewX(-4deg) scale(1.03, 0.95); } }
+@keyframes spPulse { 50% { opacity: 0.6; } }
+@keyframes spRise { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 0.9; } 100% { transform: translate(5px, -26px); opacity: 0; } }
+@keyframes spFloatZ { 50% { transform: translateY(-3px); } }
 
 /* ---------- Speech bubble ---------- */
 #bubble {

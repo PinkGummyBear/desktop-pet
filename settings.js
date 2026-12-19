@@ -3,8 +3,10 @@ const breakInput = document.getElementById('break');
 const remindersInput = document.getElementById('reminders');
 const saveButton = document.getElementById('save');
 const message = document.getElementById('message');
+const skinInput = document.getElementById('skin');
 
 function fill(settings) {
+    skinInput.value = settings.skin;
     sleepInput.value = settings.sleepAfterMinutes;
     breakInput.value = settings.breakAfterMinutes;
     remindersInput.checked = settings.breakReminders;
@@ -23,6 +25,7 @@ saveButton.addEventListener('click', () => {
         sleepAfterMinutes: Number(sleepInput.value),
         breakAfterMinutes: Number(breakInput.value),
         breakReminders: remindersInput.checked,
+        skin: skinInput.value,
     }).then((saved) => {
         // Show what was really saved (out-of-range values get corrected)
         fill(saved);

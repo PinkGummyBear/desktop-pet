@@ -6,10 +6,68 @@
   <title>Desktop Pet</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="skin-spirit">
   <div id="bubble"></div>
-  <!-- Ember spirit: a living piece of burning charcoal -->
-  <svg id="pet" viewBox="0 0 100 100" width="140" height="140">
+
+  <!-- Skin: spirit (a floating spirit with a waving smoke tail) -->
+  <svg id="pet-spirit" class="skin" viewBox="0 -14 100 114" width="140" height="160">
+    <defs>
+      <linearGradient id="spTail" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d8b894" stop-opacity="0.85"/>
+        <stop offset="0.45" stop-color="#9aa8b8" stop-opacity="0.6"/>
+        <stop offset="1" stop-color="#9aa8b8" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="spTailBack" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6f7d8d" stop-opacity="0.55"/>
+        <stop offset="1" stop-color="#6f7d8d" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="spTailFront" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#c3cfdb" stop-opacity="0.8"/>
+        <stop offset="1" stop-color="#c3cfdb" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="spHead" cx="42%" cy="30%" r="75%">
+        <stop offset="0" stop-color="#bcc8d5"/>
+        <stop offset="1" stop-color="#8190a2"/>
+      </radialGradient>
+      <radialGradient id="spWarm" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#ffb35c" stop-opacity="0.8"/>
+        <stop offset="1" stop-color="#ff9d4d" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <ellipse class="sp-shadow" cx="50" cy="97" rx="16" ry="2" fill="#000" opacity="0.2"/>
+    <g class="sp-float hit">
+      <path class="sp-tail-back" d="M34.9 45 C34.3 56, 41.5 68, 41.2 77 C39.0 84, 45.3 89, 47.2 95 C55.8 89, 66.3 84, 67.3 77 C66.7 68, 68.5 56, 65.1 45 Z" fill="url(#spTailBack)"/>
+      <circle class="sp-heart" cx="50" cy="56" r="15" fill="url(#spWarm)"/>
+      <path class="sp-tail-mid" d="M37.8 45 C36.1 56, 42.4 68, 44.2 77 C44.8 84, 51.8 89, 55.4 95 C60.3 89, 66.9 84, 65.3 77 C62.8 68, 64.6 56, 62.2 45 Z" fill="url(#spTail)"/>
+      <path class="sp-tail-front" d="M42.1 45 C40.5 56, 43.4 68, 41.5 77 C39.4 84, 42.5 89, 44.0 95 C48.0 89, 53.7 84, 55.1 77 C56.6 68, 60.4 56, 57.9 45 Z" fill="url(#spTailFront)"/>
+      <circle class="sp-spark" cx="40" cy="72" r="1.1" fill="#ffcf8a"/>
+      <circle class="sp-spark sp-s2" cx="58" cy="78" r="0.9" fill="#ffcf8a"/>
+      <circle class="sp-spark sp-s3" cx="48" cy="85" r="1" fill="#ffcf8a"/>
+      <circle class="sp-spark sp-s4" cx="62" cy="66" r="0.9" fill="#ffcf8a"/>
+      <circle class="sp-spark sp-s5" cx="36" cy="62" r="0.8" fill="#ffcf8a"/>
+      <g class="sp-head">
+        <ellipse cx="50" cy="39" rx="17.5" ry="18.5" fill="url(#spHead)"/>
+        <ellipse class="sp-heart" cx="50" cy="53" rx="15" ry="7" fill="url(#spWarm)" opacity="0.55"/>
+        <ellipse class="sp-eye" cx="43" cy="41" rx="3.4" ry="4.9" fill="#1d2530"/>
+        <ellipse class="sp-eye" cx="57" cy="41" rx="3.4" ry="4.9" fill="#1d2530"/>
+        <circle class="sp-eye" cx="44" cy="40.3" r="0.9" fill="#ffcf8a"/>
+        <circle class="sp-eye" cx="58" cy="40.3" r="0.9" fill="#ffcf8a"/>
+        <g class="sp-eye-closed" fill="none" stroke="#1d2530" stroke-width="1.5" stroke-linecap="round">
+          <path d="M39.5 42 Q43 45 46.5 42"/>
+          <path d="M53.5 42 Q57 45 60.5 42"/>
+        </g>
+        <ellipse class="sp-flame-glow" cx="50" cy="12" rx="9" ry="7" fill="url(#spWarm)"/>
+        <g class="sp-flame">
+          <path d="M45.5 17 C43.5 11 47.5 8 50 1 C52.5 7 56.5 10 54.5 17 C53.5 19 46.5 19 45.5 17 Z" fill="#ffa24d"/>
+          <path d="M48 17 C47 13 49.2 11.5 50 7 C51.2 11 53 13 52 17 C51.3 18.2 48.7 18.2 48 17 Z" fill="#ffe3b0"/>
+        </g>
+      </g>
+      <text class="sp-zzz" x="66" y="26" font-size="8" fill="#8fa0b3" font-family="sans-serif">z z</text>
+    </g>
+  </svg>
+
+  <!-- Skin: ember (a living piece of burning charcoal) -->
+  <svg id="pet-ember" class="skin" viewBox="0 0 100 100" width="140" height="140">
     <defs>
       <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#4a5562"/>
@@ -28,20 +86,20 @@
       </filter>
       <clipPath id="lid"><rect x="30" y="43.6" width="40" height="12"/></clipPath>
     </defs>
-
+  
     <ellipse cx="50" cy="94" rx="27" ry="3" fill="#000" opacity="0.2"/>
-
-    <g class="body">
+  
+    <g class="body hit">
       <!-- feet -->
       <ellipse cx="41" cy="91" rx="8" ry="3.6" fill="#1b2128"/>
       <ellipse cx="60" cy="91" rx="8" ry="3.6" fill="#1b2128"/>
-
+  
       <!-- small arms close to the body -->
       <path d="M27 62 Q22.5 64 22.5 70" fill="none" stroke="#1b2128" stroke-width="7.5" stroke-linecap="round"/>
       <path d="M73 62 Q77.5 64 77.5 70" fill="none" stroke="#1b2128" stroke-width="7.5" stroke-linecap="round"/>
       <path d="M27 62 Q22.5 64 22.5 70" fill="none" stroke="#3d4753" stroke-width="4.6" stroke-linecap="round"/>
       <path d="M73 62 Q77.5 64 77.5 70" fill="none" stroke="#3d4753" stroke-width="4.6" stroke-linecap="round"/>
-
+  
       <!-- charcoal body: angular chunk -->
       <polygon points="30,40 42,33 60,35 72,44 76,62 72,82 60,90 40,90 27,82 24,60"
                fill="url(#bodyGrad)" stroke="#1b2128" stroke-width="3" stroke-linejoin="round"/>
@@ -53,7 +111,7 @@
       <polygon points="40,90 38,70 56,72 60,90" fill="#000" opacity="0.1"/>
       <!-- rim light so it reads on dark desktops -->
       <path d="M26 58 L30 40 L42 33 L60 35" fill="none" stroke="#9fb0c2" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
-
+  
       <!-- glowing cracks -->
       <ellipse class="belly" cx="50" cy="72" rx="20" ry="16" fill="url(#belly)"/>
       <g class="crack-glow" fill="none" stroke="#ff8a3d" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft)">
@@ -70,7 +128,7 @@
         <path d="M68 59 L71 66" stroke-width="1"/>
         <path d="M31 66 L33 73" stroke-width="1"/>
       </g>
-
+  
       <!-- face: half-lidded, calm -->
       <g class="eye-open" clip-path="url(#lid)">
         <ellipse cx="41" cy="46.5" rx="4" ry="4.8" fill="#ffd9a0"/>
@@ -85,7 +143,7 @@
         <path d="M54.5 47 Q59 50.5 63.5 47"/>
       </g>
       <path class="smile" d="M46.5 54 Q50 56.6 53.5 54" fill="none" stroke="#ffb86b" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
-
+  
       <!-- flame -->
       <g class="flame">
         <ellipse cx="50" cy="37" rx="10" ry="3.2" fill="#ff9d4d" opacity="0.8" filter="url(#soft)"/>
@@ -94,14 +152,15 @@
         <path d="M48.5 38 C47.5 33.5 50 31.5 50.5 26.5 C52 30 53 33.5 52 38 Z" fill="#ffe3b0"/>
       </g>
     </g>
-
+  
     <!-- smoke and sparks -->
     <path class="smoke" d="M37 24 C31 19 41 14 34 6" fill="none" stroke="#b4c0cc" stroke-width="3.4" stroke-linecap="round" opacity="0.25" filter="url(#soft)"/>
     <circle class="spark" cx="64" cy="22" r="1.1" fill="#ffcf8a"/>
     <circle class="spark s2" cx="70" cy="34" r="0.9" fill="#ffcf8a"/>
     <circle class="spark s3" cx="31" cy="30" r="0.9" fill="#ffcf8a"/>
     <text class="zzz" x="66" y="30" font-size="9" fill="#8fa0b3" font-family="sans-serif">z z</text>
-  </svg>
+</svg>
+
   <script src="renderer.js"></script>
 </body>
 </html>

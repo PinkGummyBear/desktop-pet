@@ -1,4 +1,3 @@
-const petElement = document.querySelector('.body');
 const bubble = document.getElementById('bubble');
 let dragging = false;
 let clickable = false;
@@ -13,22 +12,11 @@ function setClickable(value) {
 
 function updateClickable(event) {
     const target = document.elementFromPoint(event.clientX, event.clientY);
-    setClickable(Boolean(target && target.closest('.body')));
+    setClickable(Boolean(target && target.closest('.hit')));
 }
 
 window.addEventListener('mousemove', (event) => {
     if (!dragging) updateClickable(event);
-});
-
-petElement.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0) return;
-    dragging = true;
-    petElement.setPointerCapture(event.pointerId);
-    window.pet.dragStart();
-});
-
-petElement.addEventListener('pointermove', () => {
-    if (dragging) window.pet.dragMove();
 });
 
 function stopDragging(event) {
@@ -37,16 +25,41 @@ function stopDragging(event) {
     updateClickable(event); // the cursor may have left the character
 }
 
-petElement.addEventListener('pointerup', stopDragging);
-petElement.addEventListener('pointercancel', stopDragging);
+// Every skin has one ".hit" group: the part of the drawing that reacts to the mouse
+function attachPetEvents(element) {
+    element.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return;
+        dragging = true;
+        element.setPointerCapture(event.pointerId);
+        window.pet.dragStart();
+    });
+
+    element.addEventListener('pointermove', () => {
+        if (dragging) window.pet.dragMove();
+    });
+
+    element.addEventListener('pointerup', stopDragging);
+    element.addEventListener('pointercancel', stopDragging);
+    element.addEventListener('dblclick', () => window.pet.openNotes());
+}
+
+document.querySelectorAll('.hit').forEach(attachPetEvents);
 
 window.addEventListener('contextmenu', (event) => {
     event.preventDefault();
     window.pet.showMenu();
 });
 
-petElement.addEventListener('dblclick', () => window.pet.openNotes());
+// ---------- Skin ----------
+function applySkin(skin) {
+    document.body.classList.remove('skin-ember', 'skin-spirit');
+    document.body.classList.add(`skin-${skin}`);
+}
 
+window.pet.getSettings().then((settings) => applySkin(settings.skin));
+window.pet.onSkin(applySkin);
+
+// ---------- States and speech ----------
 window.pet.onState((state) => {
     document.body.classList.toggle('sleeping', state === 'sleeping');
 });

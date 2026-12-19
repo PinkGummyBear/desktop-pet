@@ -7,7 +7,7 @@ const WIDTH = 160;
 const HEIGHT = 220; // extra room above the pet for the speech bubble
 // ---------- Settings ----------
 const settingsFile = path.join(app.getPath('userData'), 'settings.json');
-const defaultSettings = { sleepAfterMinutes: 2, breakAfterMinutes: 60, breakReminders: true};
+const defaultSettings = { sleepAfterMinutes: 2, breakAfterMinutes: 60, breakReminders: true, skin: 'spirit'};
 let settings = { ...defaultSettings };
 
 function toNumber(value, min, max, fallback) {
@@ -22,6 +22,7 @@ function sanitize(input) {
         sleepAfterMinutes: toNumber(input.sleepAfterMinutes, 1, 120, defaultSettings.sleepAfterMinutes),
         breakAfterMinutes: toNumber(input.breakAfterMinutes, 5, 480, defaultSettings.breakAfterMinutes),
         breakReminders: Boolean(input.breakReminders ?? defaultSettings.breakReminders),
+        skin: ['ember', 'spirit'].includes(input.skin) ? input.skin : defaultSettings.skin,
     };
 }
 
@@ -38,6 +39,7 @@ ipcMain.handle('get-settings', () => settings);
 ipcMain.handle('save-settings', (event, input) => {
     settings = sanitize(input);
     fs.writeFileSync(settingsFile, JSON.stringify(settings, null, 2), 'utf8');
+    if (win) win.webContents.send('skin', settings.skin);
     return settings;
 })
 
@@ -167,7 +169,7 @@ function openSettings() {
 
     settingsWin = new BrowserWindow({
         width: 320,
-        height: 340,
+        height: 400,
         title: 'Settings',
         resizable: false,
         webPreferences: { preload: path.join(__dirname, 'preload.js')},

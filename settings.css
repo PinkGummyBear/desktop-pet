@@ -37,3 +37,18 @@ button {
 button:hover { border-color: #ff9d4d; }
 
 #message { color: #ffb35c; font-size: 13px; min-height: 18px; }
+
+select {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 6px;
+    padding: 6px 8px;
+    background: #232b34;
+    color: #d6dde5;
+    border: 1px solid #3d4753;
+    border-radius: 6px;
+    font: 14px sans-serif;
+}
+
+select:focus { outline: none; border-color: #ff9d4d;}
