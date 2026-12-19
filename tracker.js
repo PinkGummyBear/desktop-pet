@@ -5,7 +5,7 @@ const activeWin = require('active-win');
 
 const INTERVAL_MS = 5000; // how often we check
 const IDLE_LIMIT_S = 60; // no input for this long = not counting
-const IGNORED_APPS = ['Electron']; // the pet itself
+const IGNORED_APPS = ['Electron', 'desktop-pet']; // the pet itself
 
 const usageFile = path.join(app.getPath('userData'), 'usage.json');
 
