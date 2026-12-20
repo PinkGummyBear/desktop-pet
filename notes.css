@@ -52,3 +52,21 @@ button {
 button:hover { border-color: #ff9d4d; }
 li button, #add { width: 100%; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 li button.active { background: #3a2a22; border-color: #ff9d4d; }
+
+/* ---------- Reminder ---------- */
+[hidden] { display: none !important; }
+
+#reminder, #reminder-info { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+#reminder-info { color: #ffb35c; justify-content: space-between; }
+
+#minutes {
+  width: 64px;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  background: #232b34;
+  color: #d6dde5;
+  border: 1px solid #3d4753;
+  border-radius: 6px;
+  font: 13px sans-serif;
+}
+#minutes:focus { outline: none; border-color: #ff9d4d; }

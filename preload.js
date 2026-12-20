@@ -17,4 +17,7 @@ contextBridge.exposeInMainWorld('pet', {
     onSay: (callback) => ipcRenderer.on('pet-say', (event, text) => callback(text)),
     onSkin: (callback) => ipcRenderer.on('skin', (event, skin) => callback(skin)),
     onLook: (callback) => ipcRenderer.on('look', (event, x, y) => callback(x, y)),
+    getReminders: () => ipcRenderer.invoke('get-reminders'),
+    addReminder: (noteId, text, minutes) => ipcRenderer.invoke('add-reminder', noteId, text, minutes),
+    removeReminder: (noteId) => ipcRenderer.invoke('remove-reminder', noteId),
 });

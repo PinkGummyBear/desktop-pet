@@ -4,9 +4,16 @@ const addButton = document.getElementById('add');
 const deleteButton = document.getElementById('delete');
 const search = document.getElementById('search');
 
+const minutesInput = document.getElementById('minutes');
+const remindButton = document.getElementById('remind');
+const reminderInfo = document.getElementById('reminder-info');
+const reminderText = document.getElementById('reminder-text');
+const cancelButton = document.getElementById('cancel-reminder');
+
 let notes = [];
 let activeId = null;
 let query = '';
+let reminders = [];
 
 function activeNote() {
     return notes.find((n) => n.id === activeId);
@@ -38,11 +45,35 @@ function renderList() {
     }
 }
 
+// "in 12 min", "in 1 h 5 min"
+function formatLeft(dueAt) {
+    const minutes = Math.ceil((dueAt - Date.now()) / 60000);
+    if (minutes <= 0) return 'any second now';
+    if (minutes < 60) return `in ${minutes} min`;
+    const hours = Math.floor(minutes / 60);
+    const rest = minutes % 60;
+    return rest === 0 ? `in ${hours} h` : `in ${hours} h ${rest} min`;
+}
+
+function renderReminder() {
+    const current = reminders.find((r) => r.noteId === activeId);
+    reminderInfo.hidden = !current;
+    if (current) reminderText.textContent = `Reminder ${formatLeft(current.dueAt)}`;
+}
+
+function loadReminders() {
+    return window.pet.getReminders().then((all) => {
+        reminders = all;
+        renderReminder();
+    });
+}
+
 function select(id) {
     activeId = id;
     note.value = activeNote().text;
     deleteButton.textContent = 'Delete';
     renderList();
+    renderReminder();
     note.focus();
 }
 
@@ -76,6 +107,7 @@ deleteButton.addEventListener('click', () => {
         deleteButton.textContent = 'Click again to delete';
         return;
     }
+    window.pet.removeReminder(activeId).then((all) => { reminders = all; });
     notes = notes.filter((n) => n.id !== activeId);
     window.pet.saveNotes(notes);
     if (notes.length === 0) addNote();
@@ -88,3 +120,28 @@ window.pet.loadNotes().then((saved) => {
     if (notes.length === 0) addNote();
     else select(notes[0].id);
 });
+
+// ---------- Reminders ----------
+remindButton.addEventListener('click', () => {
+    // The first line of the note is what the pet will say
+    const text = activeNote().text.trim().split('\n')[0];
+    if (!text) {
+        remindButton.textContent = 'Write something first';
+        setTimeout(() => { remindButton.textContent = 'Remind me'; }, 2000);
+        return;
+    }
+    window.pet.addReminder(activeId, text, Number(minutesInput.value)).then((all) => {
+        reminders = all;
+        renderReminder();
+    });
+});
+
+cancelButton.addEventListener('click', () => {
+    window.pet.removeReminder(activeId).then((all) => {
+        reminders = all;
+        renderReminder();
+    });
+});
+
+loadReminders();
+setInterval(loadReminders, 10000); // keeps the "in 12 min" text fresh

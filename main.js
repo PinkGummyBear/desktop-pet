@@ -1,7 +1,8 @@
 const { app, BrowserWindow, ipcMain, Menu, screen, powerMonitor} = require('electron');
 const path = require('path');
 const fs = require('fs');
-const tracker = require('./tracker');;
+const tracker = require('./tracker');
+const reminders = require('./reminders');
 
 const WIDTH = 160;
 const HEIGHT = 220; // extra room above the pet for the speech bubble
@@ -203,17 +204,23 @@ ipcMain.on('save-notes', (event, notes) => {
     fs.writeFileSync(notesFile, JSON.stringify(notes, null, 2), 'utf8');
 });
 
+ipcMain.handle('get-reminders', () => reminders.all());
+ipcMain.handle('add-reminder', (event, noteId, text, minutes) => reminders.add(noteId, text, minutes));
+ipcMain.handle('remove-reminder', (event, noteId) => reminders.remove(noteId));
+
 const SLEEP_AFTER_S = 120;
 let sleeping = false;
 
 const WELCOME_BACK_AFTER_MS = 10 * 60 * 1000; // only greet after a long absence
 let sleepStartedAt = 0;
+let sleepBlockUntil = 0; // a reminder keeps the pet awake for a moment
 
 function say(text) {
     if (win) win.webContents.send('pet-say', text);
 }
 
 function checkSleep() {
+    if (Date.now() < sleepBlockUntil) return;
     const shouldSleep = powerMonitor.getSystemIdleTime() >= settings.sleepAfterMinutes * 60;
     if (shouldSleep === sleeping) return; // nothing changed
     sleeping = shouldSleep;
@@ -238,6 +245,23 @@ function checkBreak() {
         win.webContents.send('pet-say', "You've been at it for a while. Time for a short break?");
         activeSeconds = 0;
     }
+}
+const pendingReminders = [];
+let lastReminderAt = Date.now() + 4000; // after a restart, wait a bit so the greeting is not covered
+
+function checkReminders() {
+    pendingReminders.push(...reminders.takeDue());
+    // One bubble at a time: the next one waits until the last one is gone
+    if (pendingReminders.length === 0 || Date.now() - lastReminderAt < 11000) return;
+
+    const next = pendingReminders.shift();
+    lastReminderAt = Date.now();
+    if (sleeping) {
+        sleeping = false; // wake up for this
+        win.webContents.send('pet-state', 'awake');
+    }
+    sleepBlockUntil = Date.now() + 30000; // stay awake for a while, even without input
+    say(`Reminder: ${next.text}`);
 }
 
 function greet() {
@@ -270,11 +294,13 @@ function sendLook() {
 if (app.requestSingleInstanceLock()) {
     app.whenReady().then(() => {
         loadSettings();
+        reminders.init(path.join(app.getPath('userData'), 'reminders.json'));
         createWindow();
         tracker.start();
         setInterval(checkSleep, 1000);
         setInterval(checkBreak, 1000);
         setInterval(sendLook, 100);
+        setInterval(checkReminders, 1000);
         setTimeout(greet, 3000);
     });
 } else {
