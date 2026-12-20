@@ -215,8 +215,8 @@ const WELCOME_BACK_AFTER_MS = 10 * 60 * 1000; // only greet after a long absence
 let sleepStartedAt = 0;
 let sleepBlockUntil = 0; // a reminder keeps the pet awake for a moment
 
-function say(text) {
-    if (win) win.webContents.send('pet-say', text);
+function say(text, duration) {
+    if (win) win.webContents.send('pet-say', text, duration);
 }
 
 function checkSleep() {
@@ -252,7 +252,7 @@ let lastReminderAt = Date.now() + 4000; // after a restart, wait a bit so the gr
 function checkReminders() {
     pendingReminders.push(...reminders.takeDue());
     // One bubble at a time: the next one waits until the last one is gone
-    if (pendingReminders.length === 0 || Date.now() - lastReminderAt < 11000) return;
+    if (pendingReminders.length === 0 || Date.now() - lastReminderAt < 31000) return;
 
     const next = pendingReminders.shift();
     lastReminderAt = Date.now();
@@ -261,7 +261,7 @@ function checkReminders() {
         win.webContents.send('pet-state', 'awake');
     }
     sleepBlockUntil = Date.now() + 30000; // stay awake for a while, even without input
-    say(`Reminder: ${next.text}`);
+    say(`Reminder: ${next.text}`, 30000); // reminders stay for 30 seconds
 }
 
 function greet() {

@@ -14,7 +14,7 @@ contextBridge.exposeInMainWorld('pet', {
     getSettings: () => ipcRenderer.invoke('get-settings'),
     saveSettings: (settings) => ipcRenderer.invoke('save-settings', settings),
     onState: (callback) => ipcRenderer.on('pet-state', (event, state) => callback(state)),
-    onSay: (callback) => ipcRenderer.on('pet-say', (event, text) => callback(text)),
+        onSay: (callback) => ipcRenderer.on('pet-say', (event, text, duration) => callback(text, duration)),
     onSkin: (callback) => ipcRenderer.on('skin', (event, skin) => callback(skin)),
     onLook: (callback) => ipcRenderer.on('look', (event, x, y) => callback(x, y)),
     getReminders: () => ipcRenderer.invoke('get-reminders'),
