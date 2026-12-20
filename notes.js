@@ -122,7 +122,7 @@ window.pet.loadNotes().then((saved) => {
 });
 
 // ---------- Reminders ----------
-remindButton.addEventListener('click', () => {
+function setReminder(minutes) {
     // The first line of the note is what the pet will say
     const text = activeNote().text.trim().split('\n')[0];
     if (!text) {
@@ -130,10 +130,18 @@ remindButton.addEventListener('click', () => {
         setTimeout(() => { remindButton.textContent = 'Remind me'; }, 2000);
         return;
     }
-    window.pet.addReminder(activeId, text, Number(minutesInput.value)).then((all) => {
+    minutesInput.value = minutes;
+    window.pet.addReminder(activeId, text, minutes).then((all) => {
         reminders = all;
         renderReminder();
     });
+}
+
+remindButton.addEventListener('click', () => setReminder(Number(minutesInput.value)));
+
+// Quick buttons: 5, 15, 30 and 60 minutes with one click
+document.querySelectorAll('#quick button').forEach((button) => {
+    button.addEventListener('click', () => setReminder(Number(button.dataset.minutes)));
 });
 
 cancelButton.addEventListener('click', () => {

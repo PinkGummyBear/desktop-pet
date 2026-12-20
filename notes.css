@@ -56,7 +56,7 @@ li button.active { background: #3a2a22; border-color: #ff9d4d; }
 /* ---------- Reminder ---------- */
 [hidden] { display: none !important; }
 
-#reminder, #reminder-info { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+#reminder, #reminder-info, #quick { display: flex; align-items: center; gap: 6px; font-size: 13px; }
 #reminder-info { color: #ffb35c; justify-content: space-between; }
 
 #minutes {
@@ -70,3 +70,5 @@ li button.active { background: #3a2a22; border-color: #ff9d4d; }
   font: 13px sans-serif;
 }
 #minutes:focus { outline: none; border-color: #ff9d4d; }
+
+#quick button { padding: 4px 8px; }

@@ -49,7 +49,10 @@ function attachPetEvents(element) {
     });
 
     element.addEventListener('pointerup', (event) => {
-        if (dragging && !moved) poke();
+        if (dragging && !moved) {
+            poke();
+            hideBubble(); // a click on the pet dismisses the speech bubble
+        }
         stopDragging(event);
     });
     element.addEventListener('pointercancel', stopDragging);
@@ -94,14 +97,19 @@ window.pet.onState((state) => {
     document.body.classList.toggle('sleeping', state === 'sleeping');
 });
 
-window.pet.onSay((text) => {
+// Reminders stay longer than the other messages
+function showBubble(text, duration = 10000) {
     bubble.textContent = text;
     bubble.classList.add('visible');
     document.body.classList.add('talking'); // the flame flares up
-    // Hide the bubble after 10 seconds
     clearTimeout(bubbleTimer);
-    bubbleTimer = setTimeout(() => {
-        bubble.classList.remove('visible');
-        document.body.classList.remove('talking');
-    }, 10000);
-});
+    bubbleTimer = setTimeout(hideBubble, duration);
+}
+
+function hideBubble() {
+    clearTimeout(bubbleTimer);
+    bubble.classList.remove('visible');
+    document.body.classList.remove('talking');
+}
+
+window.pet.onSay(showBubble);
