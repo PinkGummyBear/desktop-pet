@@ -160,3 +160,17 @@ body.poked .flame { animation-duration: 0.4s; }
 }
 
 #bubble.visible { opacity: 1; }
+/* ================= Little things the pet does on its own ================= */
+body.act-stretch .skin { transform-origin: 50% 100%; animation: actStretch 1.6s ease-in-out; }
+body.act-flare .sp-flame, body.act-flare .flame { animation: actFlare 1.4s ease-in-out; }
+
+@keyframes actStretch {
+  0%, 100% { transform: scale(1, 1); }
+  35% { transform: scale(0.92, 1.1); }
+  65% { transform: scale(1.06, 0.94); }
+}
+@keyframes actFlare {
+  0%, 100% { transform: scale(1) skewX(0deg); }
+  40% { transform: scale(1.4) skewX(-4deg); }
+  70% { transform: scale(1.15) skewX(5deg); }
+}

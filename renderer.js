@@ -113,3 +113,54 @@ function hideBubble() {
 }
 
 window.pet.onSay(showBubble);
+
+// ---------- Little things the pet does on its own ----------
+// Remember the cursor, so the eyes can go back to it after looking around
+let cursorX = 0;
+let cursorY = 0;
+window.pet.onLook((x, y) => {
+    cursorX = x;
+    cursorY = y;
+});
+
+function setLook(x, y){
+    document.body.style.setProperty('--lx', x);
+    document.body.style.setProperty('--ly', y);
+}
+
+function lookAround() {
+    setLook(-1, 0);
+    setTimeout(() => setLook(1, -0.3), 900);
+    setTimeout(() => setLook(cursorX, cursorY), 1900);
+}
+
+// Add a CSS class for a moment to play an animation once
+function playOnce(name, duration) {
+    document.body.classList.add(name);
+    setTimeout(() => document.body.classList.remove(name), duration);
+}
+
+const idleActions = [
+    lookAround,
+    () => playOnce('act-stretch', 1600),
+    () => playOnce('act-flare', 1400),
+];
+
+// Don't interrupt sleeping, talking, clicking or dragging
+function isBusy() {
+    const busy = ['sleeping', 'talking', 'poked'];
+    return dragging || busy.some((name) => document.body.classList.contains(name));
+}
+
+function scheduleIdleAction() {
+    const wait = 10000 + Math.random() * 20000; // 10 to 30 seconds
+    setTimeout(() => {
+        if (!isBusy()) {
+            const action = idleActions[Math.floor(Math.random() * idleActions.length)];
+            action();
+        }
+        scheduleIdleAction();
+    }, wait);
+}
+
+scheduleIdleAction();
