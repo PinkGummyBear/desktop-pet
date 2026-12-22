@@ -1,17 +1,20 @@
 # Desktop Pet
 
-A small desktop pet for Windows: a little living piece of charcoal that sits on your desktop, keeps your notes, measures which apps you use and reminds you to take a break. Everything stays on your computer.
+A small desktop pet for Windows: a quiet little character that sits on your desktop, keeps your notes, reminds you of things, measures which apps you use and tells you when to take a break. Everything stays on your computer.
 
-![The pet: awake, asleep and talking](docs/character.png)
+![The two characters, Spirit and Ember: awake, asleep and talking](docs/character.png)
 
 ## Features
 
-- **A character that is just there.** It sits on top of your other windows, breathes, blinks and lets you drag it anywhere. Only the drawn character reacts to the mouse; the rest of its window is click-through.
+- **A character that is just there.** It sits on top of your other windows and you can drag it anywhere. Only the drawn character reacts to the mouse; the rest of its window is click-through.
+- **Two characters.** *Spirit*, a floating spirit with a waving smoke tail and a flame on its head, and *Ember*, a small burning piece of charcoal. Switch in Settings, no restart needed.
+- **It notices you.** Its eyes follow the cursor, it reacts when you click it, and it says hello when it starts or when you return after a long break (can be turned off).
 - **Sleeps when you are away.** After a few minutes without keyboard or mouse input the flame burns low and it falls asleep. It wakes up when you come back.
 - **Break reminders.** After a long stretch of continuous use it says so in a speech bubble. A 5 minute pause counts as a real break.
 - **Notes.** Any number of notes, saved automatically, with a search box that filters them while you type.
+- **Note reminders.** Pick 5, 15, 30 or 60 minutes (or type any number up to 24 hours) and the pet says the first line of the note in a speech bubble. Reminders survive a restart.
 - **App usage.** See how long you spent in each app, for today or for the last 7 days (daily bars plus a per-app list). Time is not counted while you are idle.
-- **Settings.** Choose how long it waits before falling asleep and how much continuous use it allows before reminding you, or turn the reminders off.
+- **Settings.** Choose the character, the sleep delay and the break interval, and turn greetings or break reminders off.
 - **Start with Windows** (packaged build): one checkbox in the right-click menu.
 
 ## Screenshots
@@ -36,6 +39,7 @@ The screenshots show sample data.
 | Action | What it does |
 | --- | --- |
 | Drag with the left mouse button | Move the pet |
+| Click the pet | It reacts, and the speech bubble closes |
 | Double-click the pet | Open the notes |
 | Right-click the pet | Open the menu: Notes, Today's usage, Settings, Start with Windows, Quit |
 
@@ -67,6 +71,7 @@ Nothing leaves your computer: there are no accounts and no analytics, and the ap
 - Only the **name of the foreground app** is recorded (for example `Code`), never window titles, page titles or anything you type.
 - Time is counted every 5 seconds while the app is in the foreground, and not at all after 60 seconds without input. The pet itself is ignored.
 - Usage is only measured while the pet is running.
+- The cursor position is read only to move the eyes. It is never stored.
 
 Data files live in `%APPDATA%\desktop-pet\`:
 
@@ -74,7 +79,8 @@ Data files live in `%APPDATA%\desktop-pet\`:
 | --- | --- |
 | `notes.json` | Your notes |
 | `usage.json` | Seconds per app, per day |
-| `settings.json` | Sleep and reminder settings |
+| `reminders.json` | Pending note reminders |
+| `settings.json` | Your settings |
 
 Delete a file to reset that part.
 
@@ -82,7 +88,7 @@ Delete a file to reset that part.
 
 The app is built with Electron and plain JavaScript, HTML and CSS. There is no framework and no build step.
 
-- The character is a single inline SVG. Its states (awake, asleep, talking) are CSS classes on `<body>` that change the animations.
+- Each character is an inline SVG. The skin and the states (awake, asleep, talking, clicked) are CSS classes on `<body>`.
 - The main process checks the system idle time once a second to decide when to sleep and when to remind you.
 - The foreground app is read with [`active-win`](https://github.com/sindresorhus/active-win). It is pinned to version 8 because newer versions are ESM-only.
 - The renderer talks to the main process only through a small bridge in `preload.js`.
@@ -91,13 +97,14 @@ The app is built with Electron and plain JavaScript, HTML and CSS. There is no f
 ### Project structure
 
 ```
-main.js          windows, menu, settings, sleep and break logic
+main.js          windows, menu, settings, sleep, break and greeting logic
 preload.js       the bridge between the windows and main.js
 tracker.js       measures time per app and stores it
-index.html       the pet itself (SVG character, speech bubble)
+reminders.js     stores note reminders and tells which are due
+index.html       the pet itself (SVG characters, speech bubble)
 style.css        the pet's animations and states
 renderer.js      dragging, click-through, speech bubble
-notes.*          notes window (search, add, delete)
+notes.*          notes window (search, add, delete, reminders)
 stats.*          usage window (today and 7 days)
 settings.*       settings window
 icon.ico         app icon
@@ -106,6 +113,6 @@ icon.ico         app icon
 ## Limitations
 
 - Built for Windows only.
-- Usage is measured only while the pet is running.
+- Usage is measured and reminders fire only while the pet is running. A missed reminder is shown at the next start.
 - The packaged exe is unsigned (see above).
 - "Continuous use" is an approximation: any pause shorter than 5 minutes does not reset the counter.
