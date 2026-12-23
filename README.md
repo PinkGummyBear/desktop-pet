@@ -13,6 +13,7 @@ A small desktop pet for Windows: a quiet little character that sits on your desk
 - **Break reminders.** After a long stretch of continuous use it says so in a speech bubble. A 5 minute pause counts as a real break.
 - **Notes.** Any number of notes, saved automatically, with a search box that filters them while you type.
 - **Note reminders.** Pick 5, 15, 30 or 60 minutes (or type any number up to 24 hours) and the pet says the first line of the note in a speech bubble. Reminders survive a restart.
+- **Daily reminders.** Pick a time and the pet reminds you every day. If it was closed at that time, it tells you once at the next start.
 - **App usage.** See how long you spent in each app, for today or for the last 7 days (daily bars plus a per-app list). Time is not counted while you are idle.
 - **Settings.** Choose the character, the sleep delay and the break interval, and turn greetings or break reminders off.
 - **Start with Windows** (packaged build): one checkbox in the right-click menu.
