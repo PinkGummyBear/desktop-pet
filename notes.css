@@ -56,11 +56,12 @@ li button.active { background: #3a2a22; border-color: #ff9d4d; }
 /* ---------- Reminder ---------- */
 [hidden] { display: none !important; }
 
-#reminder, #reminder-info, #quick { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+#reminder, #reminder-info, #quick, #daily { display: flex; align-items: center; gap: 6px; font-size: 13px; }
 #reminder-info { color: #ffb35c; justify-content: space-between; }
 
-#minutes {
+#minutes, #daily-time {
   width: 64px;
+  color-scheme: dark;
   box-sizing: border-box;
   padding: 6px 8px;
   background: #232b34;
@@ -69,6 +70,7 @@ li button.active { background: #3a2a22; border-color: #ff9d4d; }
   border-radius: 6px;
   font: 13px sans-serif;
 }
-#minutes:focus { outline: none; border-color: #ff9d4d; }
+#daily-time { width: 100px; }
+#minutes:focus, #daily-time:focus { outline: none; border-color: #ff9d4d; }
 
 #quick button { padding: 4px 8px; }

@@ -20,4 +20,5 @@ contextBridge.exposeInMainWorld('pet', {
     getReminders: () => ipcRenderer.invoke('get-reminders'),
     addReminder: (noteId, text, minutes) => ipcRenderer.invoke('add-reminder', noteId, text, minutes),
     removeReminder: (noteId) => ipcRenderer.invoke('remove-reminder', noteId),
+    addDailyReminder: (noteId, text, time) => ipcRenderer.invoke('add-daily-reminder', noteId, text, time),
 });

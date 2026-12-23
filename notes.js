@@ -9,6 +9,8 @@ const remindButton = document.getElementById('remind');
 const reminderInfo = document.getElementById('reminder-info');
 const reminderText = document.getElementById('reminder-text');
 const cancelButton = document.getElementById('cancel-reminder');
+const dailyInput = document.getElementById('daily-time');
+const dailyButton = document.getElementById('remind-daily');
 
 let notes = [];
 let activeId = null;
@@ -58,7 +60,10 @@ function formatLeft(dueAt) {
 function renderReminder() {
     const current = reminders.find((r) => r.noteId === activeId);
     reminderInfo.hidden = !current;
-    if (current) reminderText.textContent = `Reminder ${formatLeft(current.dueAt)}`;
+    if (!current) return;
+    reminderText.textContent = current.daily
+        ? `Reminder every day at ${current.daily}`
+        : `Reminder ${formatLeft(current.dueAt)}`;
 }
 
 function loadReminders() {
@@ -122,19 +127,27 @@ window.pet.loadNotes().then((saved) => {
 });
 
 // ---------- Reminders ----------
-function setReminder(minutes) {
-    // The first line of the note is what the pet will say
+// The first line of the note is what the pet will say
+function reminderLine(button) {
     const text = activeNote().text.trim().split('\n')[0];
     if (!text) {
-        remindButton.textContent = 'Write something first';
-        setTimeout(() => { remindButton.textContent = 'Remind me'; }, 2000);
-        return;
+        const label = button.textContent;
+        button.textContent = 'Write something first';
+        setTimeout(() => { button.textContent = label; }, 2000);
     }
+    return text;
+}
+
+function showReminders(all) {
+    reminders = all;
+    renderReminder();
+}
+
+function setReminder(minutes) {
+    const text = reminderLine(remindButton);
+    if (!text) return;
     minutesInput.value = minutes;
-    window.pet.addReminder(activeId, text, minutes).then((all) => {
-        reminders = all;
-        renderReminder();
-    });
+    window.pet.addReminder(activeId, text, minutes).then(showReminders);
 }
 
 remindButton.addEventListener('click', () => setReminder(Number(minutesInput.value)));
@@ -142,6 +155,12 @@ remindButton.addEventListener('click', () => setReminder(Number(minutesInput.val
 // Quick buttons: 5, 15, 30 and 60 minutes with one click
 document.querySelectorAll('#quick button').forEach((button) => {
     button.addEventListener('click', () => setReminder(Number(button.dataset.minutes)));
+});
+
+dailyButton.addEventListener('click', () => {
+    if (!dailyInput.value) return; // no time chosen
+    const text = reminderLine(dailyButton);
+    if (text) window.pet.addDailyReminder(activeId, text, dailyInput.value).then(showReminders);
 });
 
 cancelButton.addEventListener('click', () => {

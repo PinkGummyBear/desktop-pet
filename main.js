@@ -129,7 +129,7 @@ function openNotes() {
 
     notesWin = new BrowserWindow({ 
         width: 360, 
-        height: 360, 
+        height: 420, 
         title: 'Notes',
         webPreferences: {preload: path.join(__dirname, 'preload.js')},
      });
@@ -206,6 +206,7 @@ ipcMain.on('save-notes', (event, notes) => {
 
 ipcMain.handle('get-reminders', () => reminders.all());
 ipcMain.handle('add-reminder', (event, noteId, text, minutes) => reminders.add(noteId, text, minutes));
+ipcMain.handle('add-daily-reminder', (event, noteId, text, time) => reminders.addDaily(noteId, text, time));
 ipcMain.handle('remove-reminder', (event, noteId) => reminders.remove(noteId));
 
 const SLEEP_AFTER_S = 120;
