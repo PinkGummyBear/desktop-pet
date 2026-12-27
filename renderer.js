@@ -164,3 +164,27 @@ function scheduleIdleAction() {
 }
 
 scheduleIdleAction();
+
+// ---------- A soft chime for reminders ----------
+// Made in code with the Web Audio API, so no sound file is needed
+function playChime() {
+    const audio = new AudioContext();
+    // Two soft notes, the second one higher
+    [660, 880].forEach((frequency, i) => {
+        const start = audio.currentTime + i * 0.18;
+        const tone = audio.createOscillator();
+        const volume = audio.createGain();
+        tone.type = 'sine';
+        tone.frequency.value = frequency;
+        // Fade in quickly, then fade out slowly, so there is no click
+        volume.gain.setValueAtTime(0.0001, start);
+        volume.gain.exponentialRampToValueAtTime(0.12, start + 0.03);
+        volume.gain.exponentialRampToValueAtTime(0.0001, start + 0.9);
+        tone.connect(volume).connect(audio.destination);
+        tone.start(start);
+        tone.stop(start + 1);
+    });
+    setTimeout(() => audio.close(), 1500);
+}
+
+window.pet.onChime(playChime);

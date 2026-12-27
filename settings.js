@@ -5,6 +5,7 @@ const saveButton = document.getElementById('save');
 const message = document.getElementById('message');
 const skinInput = document.getElementById('skin');
 const chatterInput = document.getElementById('chatter');
+const soundInput = document.getElementById('sound');
 
 function fill(settings) {
     chatterInput.checked = settings.chatter;
@@ -12,6 +13,7 @@ function fill(settings) {
     sleepInput.value = settings.sleepAfterMinutes;
     breakInput.value = settings.breakAfterMinutes;
     remindersInput.checked = settings.breakReminders;
+    soundInput.checked = settings.sound;
     updateBreakField();
 }
 
@@ -29,6 +31,7 @@ saveButton.addEventListener('click', () => {
         breakReminders: remindersInput.checked,
         skin: skinInput.value,
         chatter: chatterInput.checked,
+        sound: soundInput.checked,
     }).then((saved) => {
         // Show what was really saved (out-of-range values get corrected)
         fill(saved);

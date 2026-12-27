@@ -8,7 +8,7 @@ const WIDTH = 160;
 const HEIGHT = 220; // extra room above the pet for the speech bubble
 // ---------- Settings ----------
 const settingsFile = path.join(app.getPath('userData'), 'settings.json');
-const defaultSettings = { sleepAfterMinutes: 2, breakAfterMinutes: 60, breakReminders: true, skin: 'spirit', chatter: true};
+const defaultSettings = { sleepAfterMinutes: 2, breakAfterMinutes: 60, breakReminders: true, skin: 'spirit', chatter: true, sound: true};
 let settings = { ...defaultSettings };
 
 function toNumber(value, min, max, fallback) {
@@ -25,6 +25,7 @@ function sanitize(input) {
         breakReminders: Boolean(input.breakReminders ?? defaultSettings.breakReminders),
         skin: ['ember', 'spirit'].includes(input.skin) ? input.skin : defaultSettings.skin,
         chatter: Boolean(input.chatter ?? defaultSettings.chatter),
+        sound: Boolean(input.sound ?? defaultSettings.sound),
     };
 }
 
@@ -171,7 +172,7 @@ function openSettings() {
 
     settingsWin = new BrowserWindow({
         width: 320,
-        height: 440,
+        height: 480,
         title: 'Settings',
         resizable: false,
         webPreferences: { preload: path.join(__dirname, 'preload.js')},
@@ -263,6 +264,7 @@ function checkReminders() {
     }
     sleepBlockUntil = Date.now() + 30000; // stay awake for a while, even without input
     say(`Reminder: ${next.text}`, 30000); // reminders stay for 30 seconds
+    if (settings.sound) win.webContents.send('chime');
 }
 
 function greet() {
