@@ -3,6 +3,7 @@ const path = require('path');
 const fs = require('fs');
 const tracker = require('./tracker');
 const reminders = require('./reminders');
+const ai = require('./ai');
 
 const WIDTH = 160;
 const HEIGHT = 220; // extra room above the pet for the speech bubble
@@ -107,6 +108,7 @@ ipcMain.on('show-menu', () => {
         { label: 'Notes', click: openNotes },
         { label: "Today's usage", click: openStats },
         { label: 'Settings', click: openSettings },
+        { label: 'Chat', click: openChat },
         { type: 'separator' },
         {
             label: 'Start with Windows',
@@ -183,6 +185,38 @@ function openSettings() {
         settingsWin = null;
     });
 }
+
+let chatWin = null;
+
+function openChat() {
+    if (chatWin) {
+        chatWin.focus();
+        return;
+    }
+
+    chatWin = new BrowserWindow({
+        width: 340,
+        height: 440,
+        title: 'Chat',
+        webPreferences: { preload: path.join(__dirname, 'preload.js') },
+    });
+    chatWin.removeMenu();
+    chatWin.loadFile('chat.html');
+    chatWin.on('closed', () => {
+        chatWin = null;
+    });
+}
+
+ipcMain.handle('chat-history', () => ai.getHistory());
+ipcMain.handle('chat-send', async (event, text) => {
+    const result = await ai.ask(text);
+    // The pet says it too; long answers are shortened for the small bubble
+    if (result.ok) {
+        const short = result.reply.length > 90 ? result.reply.slice(0, 87) + '...' : result.reply;
+        say(short, 15000);
+    }
+    return result;
+});
 
 ipcMain.handle('get-usage', () => tracker.getToday());
 ipcMain.handle('get-usage-all', () => tracker.getAll());

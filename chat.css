@@ -1,0 +1,22 @@
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  margin: 0;
+  padding: 10px;
+  box-sizing: border-box;
+  background: #1b2129;
+  color: #d6dde5;
+  font: 14px sans-serif;
+}
+#messages { flex: 1; overflow-y: auto; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+li { max-width: 85%; padding: 7px 10px; border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+li.user { align-self: flex-end; background: #3a2a22; border: 1px solid #ff9d4d; }
+li.assistant { align-self: flex-start; background: #232b34; border: 1px solid #3d4753; }
+li.error { align-self: center; color: #ffb35c; }
+form { display: flex; gap: 8px; margin-top: 10px; }
+input, button { background: #232b34; color: #d6dde5; border: 1px solid #3d4753; border-radius: 6px; padding: 8px; font: 14px sans-serif; }
+input { flex: 1; }
+input:focus { outline: none; border-color: #ff9d4d; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
