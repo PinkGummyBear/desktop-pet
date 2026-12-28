@@ -68,7 +68,7 @@ The executable is not code-signed, so Windows SmartScreen may show a "Windows pr
 
 ## Your data and privacy
 
-Nothing leaves your computer: there are no accounts and no analytics, and the app's code makes no network requests.
+Nothing leaves your computer: there are no accounts and no analytics. The only network request the app's code makes is to the Ollama server on your own machine (`127.0.0.1`), when you use the chat. The conversation is kept in memory only and is gone when you quit the pet.
 
 - Only the **name of the foreground app** is recorded (for example `Code`), never window titles, page titles or anything you type.
 - Time is counted every 5 seconds while the app is in the foreground, and not at all after 60 seconds without input. The pet itself is ignored.
@@ -103,6 +103,8 @@ main.js          windows, menu, settings, sleep, break and greeting logic
 preload.js       the bridge between the windows and main.js
 tracker.js       measures time per app and stores it
 reminders.js     stores note reminders and tells which are due
+ai.js            talks to the local Ollama server
+chat.*           chat window
 index.html       the pet itself (SVG characters, speech bubble)
 style.css        the pet's animations and states
 renderer.js      dragging, click-through, speech bubble
